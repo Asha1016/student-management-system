@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+{% if user.role == 'ADMIN' %}
+  <h4>Send Notification</h4>
+  <form method="post" class="card p-3 mb-4 bg-white">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary">Publish</button>
+  </form>
+{% endif %}
+<ul class="list-group">
+  {% for n in notifications %}
+    <li class="list-group-item"><strong>{{ n.title }}</strong> — {{ n.message }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+<h4>Submit Feedback</h4>
+<form method="post" class="card p-3 mb-4 bg-white">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary" name="submit_feedback">Send</button>
+</form>
+{% for fb in feedbacks %}
+  <div class="card p-3 mb-2 bg-white">
+    <strong>{{ fb.user.username }}</strong>: {{ fb.message }}
+    {% if fb.reply %}<div class="text-success mt-1">Reply: {{ fb.reply }}</div>{% endif %}
+    {% if user.role == 'ADMIN' %}
+      <form method="post" class="mt-2 d-flex gap-2">
+        {% csrf_token %}
+        <input type="hidden" name="feedback_id" value="{{ fb.pk }}">
+        <input type="text" name="reply" value="{{ fb.reply }}" class="form-control" placeholder="Write reply">
+        <button class="btn btn-sm btn-success" name="reply_feedback">Reply</button>
+      </form>
+    {% endif %}
+  </div>
+{% endfor %}
+{% endblock %}

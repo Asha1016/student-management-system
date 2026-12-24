@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h4>Students</h4>
+  {% if user.role == 'ADMIN' %}
+    <a class="btn btn-primary" href="{% url 'student_create' %}">+ Add Student</a>
+  {% endif %}
+</div>
+<form method="get" class="mb-3 d-flex gap-2">
+  <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by reg no, name, or course">
+  <button class="btn btn-outline-secondary">Search</button>
+</form>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Reg No</th><th>Name</th><th>Course</th><th>Session</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for s in students %}
+      <tr>
+        <td>{{ s.register_no }}</td>
+        <td>{{ s.user.get_full_name|default:s.user.username }}</td>
+        <td>{{ s.course }}</td>
+        <td>{{ s.session_year }}</td>
+        <td>
+          {% if user.role == 'ADMIN' %}
+            <a class="btn btn-sm btn-warning" href="{% url 'student_edit' s.pk %}">Edit</a>
+            <form method="post" action="{% url 'student_delete' s.pk %}" class="d-inline">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-danger" onclick="return confirm('Delete student?')">Delete</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

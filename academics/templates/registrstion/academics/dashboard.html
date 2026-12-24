@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card p-3"><h6>Students</h6><h3>{{ total_students }}</h3></div></div>
+  <div class="col-md-4"><div class="card p-3"><h6>Courses</h6><h3>{{ total_courses }}</h3></div></div>
+  <div class="col-md-4"><div class="card p-3"><h6>Subjects</h6><h3>{{ total_subjects }}</h3></div></div>
+</div>
+{% if attendance_pct is not None %}
+  <div class="alert alert-secondary">Your Attendance: <strong>{{ attendance_pct }}%</strong></div>
+  <h5>Results</h5>
+  <table class="table table-bordered bg-white">
+    <thead><tr><th>Subject</th><th>Test</th><th>Exam</th><th>Total</th></tr></thead>
+    <tbody>
+      {% for r in results %}
+        <tr><td>{{ r.subject }}</td><td>{{ r.test_marks }}</td><td>{{ r.exam_marks }}</td><td>{{ r.total_marks }}</td></tr>
+      {% empty %}
+        <tr><td colspan="4">No results uploaded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+<h5>Notifications</h5>
+<ul class="list-group">
+  {% for n in recent_notifications %}
+    <li class="list-group-item"><strong>{{ n.title }}</strong>: {{ n.message }}</li>
+  {% empty %}
+    <li class="list-group-item">No notifications.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

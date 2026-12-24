@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Mark Attendance{% endblock %}
+{% block content %}
+<h4>Mark Attendance</h4>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-4">
+    <select name="subject" class="form-select" required>
+      <option value="">Select Subject</option>
+      {% for sub in subjects %}
+        <option value="{{ sub.pk }}" {% if sub.pk|stringformat:"s" == selected_subject_id %}selected{% endif %}>{{ sub }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <select name="session_year" class="form-select" required>
+      <option value="">Select Session</option>
+      {% for ses in sessions %}
+        <option value="{{ ses.pk }}" {% if ses.pk|stringformat:"s" == selected_session_id %}selected{% endif %}>{{ ses }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <input type="date" name="date" value="{{ selected_date }}" class="form-control" required>
+  </div>
+  <div class="col-md-2"><button class="btn btn-secondary w-100">Load</button></div>
+</form>
+{% if students %}
+<form method="post">
+  {% csrf_token %}
+  <input type="hidden" name="subject" value="{{ selected_subject_id }}">
+  <input type="hidden" name="session_year" value="{{ selected_session_id }}">
+  <input type="hidden" name="date" value="{{ selected_date }}">
+  <table class="table table-bordered bg-white">
+    <thead><tr><th>Present</th><th>Reg No</th><th>Name</th></tr></thead>
+    <tbody>
+      {% for s in students %}
+        <tr>
+          <td><input type="checkbox" name="present_students" value="{{ s.pk }}" checked></td>
+          <td>{{ s.register_no }}</td>
+          <td>{{ s.user.get_full_name|default:s.user.username }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button class="btn btn-primary">Save Attendance</button>
+</form>
+{% endif %}
+{% endblock %}
